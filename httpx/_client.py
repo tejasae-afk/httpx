@@ -925,7 +925,7 @@ class Client(BaseClient):
 
         except BaseException as exc:
             response.close()
-            raise exc
+            raise
 
     def _send_handling_auth(
         self,
@@ -957,7 +957,7 @@ class Client(BaseClient):
 
                 except BaseException as exc:
                     response.close()
-                    raise exc
+                    raise
         finally:
             auth_flow.close()
 
@@ -996,7 +996,7 @@ class Client(BaseClient):
 
             except BaseException as exc:
                 response.close()
-                raise exc
+                raise
 
     def _send_single_request(self, request: Request) -> Response:
         """
@@ -1640,7 +1640,7 @@ class AsyncClient(BaseClient):
 
         except BaseException as exc:
             await response.aclose()
-            raise exc
+            raise
 
     async def _send_handling_auth(
         self,
@@ -1672,7 +1672,7 @@ class AsyncClient(BaseClient):
 
                 except BaseException as exc:
                     await response.aclose()
-                    raise exc
+                    raise
         finally:
             await auth_flow.aclose()
 
@@ -1712,7 +1712,7 @@ class AsyncClient(BaseClient):
 
             except BaseException as exc:
                 await response.aclose()
-                raise exc
+                raise
 
     async def _send_single_request(self, request: Request) -> Response:
         """

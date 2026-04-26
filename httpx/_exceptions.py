@@ -374,4 +374,4 @@ def request_context(
     except RequestError as exc:
         if request is not None:
             exc.request = request
-        raise exc
+        raise
